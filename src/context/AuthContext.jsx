@@ -18,12 +18,21 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+
+    console.log('Initializing AuthProvider...');
+    console.log('user:', user);
+    
     // Get initial session
-    authService.getCurrentSession().then((session) => {
-      setSession(session)
-      setUser(session?.user ?? null)
-      setLoading(false)
-    })
+    authService.getCurrentSession()
+      .then((session) => {
+        setSession(session)
+        setUser(session?.user ?? null)
+        setLoading(false)
+      })
+      .catch((error) => {
+        console.error('Error getting session:', error)
+        setLoading(false)
+      })
 
     // Listen for auth changes
     const { data: { subscription } } = authService.onAuthStateChange(
