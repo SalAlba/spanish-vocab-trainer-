@@ -13,6 +13,7 @@ import { LearnPage } from './features/flashcards/pages/LearnPage'
 import { ReviewPage } from './features/flashcards/pages/ReviewPage'
 import { SettingsPage } from './features/settings/pages/SettingsPage'
 import { StatsPage } from './features/stats/pages/StatsPage'
+import { VocabsPage } from './features/vocabs/pages/VocabsPage'
 
 // Layout component
 function Layout({ children }) {
@@ -59,6 +60,17 @@ function AppRoutes() {
           <AuthGuard>
             <Layout>
               <ReviewPage />
+            </Layout>
+          </AuthGuard>
+        }
+      />
+      
+      <Route
+        path="/vocabs"
+        element={
+          <AuthGuard>
+            <Layout>
+              <VocabsPage />
             </Layout>
           </AuthGuard>
         }

@@ -7,7 +7,7 @@ import { userCardsService } from '../../../services/userCardsService'
 import { StatsCard } from '../components/StatsCard'
 import { ProgressOverview } from '../components/ProgressOverview'
 import { StudyStreakCard } from '../components/StudyStreakCard'
-import { BookOpen, RefreshCw, BarChart3, Settings, Play, Clock } from 'lucide-react'
+import { BookOpen, RefreshCw, BarChart3, Settings, Play, Clock, List } from 'lucide-react'
 
 export function DashboardPage() {
   const { user, signOut } = useAuth()
@@ -218,6 +218,21 @@ export function DashboardPage() {
                       </p>
                     </div>
                     <BarChart3 className="text-gray-400 group-hover:text-warning-500" size={20} />
+                  </div>
+                </Link>
+
+                <Link
+                  to="/vocabs"
+                  className="p-4 border border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-all group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="font-medium text-gray-900">Vocabs</h4>
+                      <p className="text-sm text-gray-500 mt-1">
+                        My Vocabulary
+                      </p>
+                    </div>
+                    <List className="text-gray-400" size={20} />
                   </div>
                 </Link>
 
