@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import { AuthGuard } from './features/auth/components/AuthGuard'
 import { LoginPage } from './features/auth/pages/LoginPage'
 import { SignupPage } from './features/auth/pages/SignupPage'
+import {SettingsPage  } from "./features/settings/pages/SettingsPage";
 
 // Placeholder components for now
 function DashboardPage() {
@@ -41,6 +42,14 @@ function AppRoutes() {
         element={
           <AuthGuard>
             <DashboardPage />
+          </AuthGuard>
+        }
+      />
+      <Route
+        path="/settings"
+        element={
+          <AuthGuard>
+            <SettingsPage />
           </AuthGuard>
         }
       />
