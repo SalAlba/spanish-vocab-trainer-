@@ -1,4 +1,4 @@
-// src/components/common/LoadingSpinner.jsx
+// TODO ...
 export function LoadingSpinner({ size = 'md', color = 'primary' }) {
   const sizeClasses = {
     sm: 'h-4 w-4',

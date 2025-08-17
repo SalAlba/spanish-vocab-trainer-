@@ -14,6 +14,7 @@ export function DashboardPage() {
   const [stats, setStats] = useState(null)
   const [todayStats, setTodayStats] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [isFirstTime, setIsFirstTime] = useState(false)
 
   useEffect(() => {
     if (user) {
@@ -31,6 +32,9 @@ export function DashboardPage() {
       
       setStats(userStats)
       setTodayStats(todayData)
+      
+      // Check if this is a first-time user (no study history)
+      setIsFirstTime(!userStats.first_study_date)
     } catch (error) {
       console.error('Error loading dashboard data:', error)
     } finally {
@@ -69,12 +73,39 @@ export function DashboardPage() {
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* First-time user welcome */}
+        {isFirstTime && (
+          <div className="mb-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-6 text-white-xxxxx">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-2xl font-bold mb-2">¡Bienvenido! Welcome to Spanish Learning! 🎉</h2>
+                <p className="text-blue-100 mb-4">
+                  Your account is set up and ready. We've prepared starter vocabulary cards to get you started!
+                </p>
+                <Link
+                  to="/learn"
+                  className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+                >
+                  <BookOpen size={20} />
+                  Start Your First Lesson
+                </Link>
+              </div>
+              <div className="text-6xl">🚀</div>
+            </div>
+          </div>
+        )}
+
         {/* Welcome Message & Quick Actions */}
         <div className="mb-8">
           <div className="bg-gradient-to-r from-primary-500 to-primary-600 rounded-xl p-6 text-white-xxxxx">
-            <h2 className="text-2xl font-bold mb-2">¡Hola! Ready to learn Spanish?</h2>
+            <h2 className="text-2xl font-bold mb-2">
+              {isFirstTime ? '¡Hola! Ready to start learning Spanish?' : '¡Hola! Ready to learn Spanish?'}
+            </h2>
             <p className="text-primary-100 mb-4">
-              Keep your streak going and master new vocabulary today!
+              {isFirstTime 
+                ? 'Begin your Spanish journey with proven spaced repetition techniques!'
+                : 'Keep your streak going and master new vocabulary today!'
+              }
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -82,15 +113,17 @@ export function DashboardPage() {
                 className="bg-white text-primary-600 px-4 py-2 rounded-lg font-medium hover:bg-gray-50 transition-colors inline-flex items-center gap-2"
               >
                 <BookOpen size={18} />
-                Learn New Words
+                {isFirstTime ? 'Start Learning' : 'Learn New Words'}
               </Link>
-              <Link
-                to="/review"
-                className="bg-primary-400 text-white-xxxxx px-4 py-2 rounded-lg font-medium hover:bg-primary-300 transition-colors inline-flex items-center gap-2"
-              >
-                <RefreshCw size={18} />
-                Review Cards
-              </Link>
+              {!isFirstTime && (
+                <Link
+                  to="/review"
+                  className="bg-primary-400 text-white-xxxxx px-4 py-2 rounded-lg font-medium hover:bg-primary-300 transition-colors inline-flex items-center gap-2"
+                >
+                  <RefreshCw size={18} />
+                  Review Cards
+                </Link>
+              )}
             </div>
           </div>
         </div>

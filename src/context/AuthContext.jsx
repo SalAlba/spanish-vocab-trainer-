@@ -1,6 +1,7 @@
 // src/context/AuthContext.jsx
 import { createContext, useContext, useEffect, useState } from 'react'
 import { authService } from '../services/authService'
+import { useUserOnboarding } from '../hooks/useUserOnboarding'
 
 const AuthContext = createContext({})
 
@@ -16,14 +17,10 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
+  
+  const { isOnboarding, onboardingComplete } = useUserOnboarding(user?.id)
 
   useEffect(() => {
-
-    console.log('Initializing AuthProvider...');
-    console.log('user:', user);
-
-    // authService.signOut() // for debug
-    
     // Get initial session
     authService.getCurrentSession()
       .then((session) => {
@@ -88,7 +85,8 @@ export function AuthProvider({ children }) {
   const value = {
     user,
     session,
-    loading,
+    loading: loading || isOnboarding,
+    onboardingComplete,
     signUp,
     signIn,
     signOut,
