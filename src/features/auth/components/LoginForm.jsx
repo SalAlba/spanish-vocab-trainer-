@@ -5,6 +5,8 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { useAuth } from '../../../context/AuthContext'
 
+const DUMY_USER = 'a@a.com';
+
 const schema = yup.object({
   email: yup
     .string()
@@ -50,6 +52,8 @@ export function LoginForm() {
             id="email"
             className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
             placeholder="Enter your email"
+            value={DUMY_USER}
+
           />
           {errors.email && (
             <p className="mt-1 text-sm text-error-500">{errors.email.message}</p>
@@ -66,6 +70,7 @@ export function LoginForm() {
             id="password"
             className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
             placeholder="Enter your password"
+            value={DUMY_USER}
           />
           {errors.password && (
             <p className="mt-1 text-sm text-error-500">{errors.password.message}</p>
@@ -81,7 +86,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-primary-500 hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-md transition-colors duration-200"
+          className="w-full bg-primary-500 hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed text-white-xxxxx font-semibold py-2 px-4 rounded-md transition-colors duration-200"
         >
           {loading ? 'Signing in...' : 'Sign In'}
         </button>

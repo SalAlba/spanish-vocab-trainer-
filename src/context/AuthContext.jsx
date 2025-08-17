@@ -21,6 +21,8 @@ export function AuthProvider({ children }) {
 
     console.log('Initializing AuthProvider...');
     console.log('user:', user);
+
+    // authService.signOut() // for debug
     
     // Get initial session
     authService.getCurrentSession()

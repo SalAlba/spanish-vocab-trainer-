@@ -153,7 +153,7 @@ export function SRSSettings({ settings, onSave, loading }) {
           <button
             type="submit"
             disabled={!isDirty || loading}
-            className="bg-primary-500 hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium py-2 px-4 rounded-md transition-colors duration-200"
+            className="bg-primary-500 hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed text-white-xxxxx font-medium py-2 px-4 rounded-md transition-colors duration-200"
           >
             {loading ? 'Saving...' : 'Save SRS Settings'}
           </button>

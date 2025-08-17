@@ -71,7 +71,7 @@ export function DashboardPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Message & Quick Actions */}
         <div className="mb-8">
-          <div className="bg-gradient-to-r from-primary-500 to-primary-600 rounded-xl p-6 text-white">
+          <div className="bg-gradient-to-r from-primary-500 to-primary-600 rounded-xl p-6 text-white-xxxxx">
             <h2 className="text-2xl font-bold mb-2">¡Hola! Ready to learn Spanish?</h2>
             <p className="text-primary-100 mb-4">
               Keep your streak going and master new vocabulary today!
@@ -86,7 +86,7 @@ export function DashboardPage() {
               </Link>
               <Link
                 to="/review"
-                className="bg-primary-400 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-300 transition-colors inline-flex items-center gap-2"
+                className="bg-primary-400 text-white-xxxxx px-4 py-2 rounded-lg font-medium hover:bg-primary-300 transition-colors inline-flex items-center gap-2"
               >
                 <RefreshCw size={18} />
                 Review Cards
