@@ -11,6 +11,7 @@ import { SignupPage } from './features/auth/pages/SignupPage'
 import { DashboardPage } from './features/dashboard/pages/DashboardPage'
 import { LearnPage } from './features/flashcards/pages/LearnPage'
 import { ReviewPage } from './features/flashcards/pages/ReviewPage'
+import { PracticePage } from './features/practice/pages/PracticePage'
 import { SettingsPage } from './features/settings/pages/SettingsPage'
 import { StatsPage } from './features/stats/pages/StatsPage'
 import { VocabsPage } from './features/vocabs/pages/VocabsPage'
@@ -60,6 +61,17 @@ function AppRoutes() {
           <AuthGuard>
             <Layout>
               <ReviewPage />
+            </Layout>
+          </AuthGuard>
+        }
+      />
+      
+      <Route
+        path="/practice"
+        element={
+          <AuthGuard>
+            <Layout>
+              <PracticePage />
             </Layout>
           </AuthGuard>
         }

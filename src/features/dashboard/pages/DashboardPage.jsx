@@ -205,6 +205,20 @@ export function DashboardPage() {
                 </Link>
 
                 <Link
+                  to="/practice"
+                  className="p-4 border border-gray-200 rounded-lg hover:border-success-300 hover:bg-success-50 transition-all group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="font-medium text-gray-900 group-hover:text-success-700">
+                        Practice
+                      </h4>
+                    </div>
+                    <RefreshCw className="text-gray-400 group-hover:text-success-500" size={20} />
+                  </div>
+                </Link>
+
+                <Link
                   to="/stats"
                   className="p-4 border border-gray-200 rounded-lg hover:border-warning-300 hover:bg-warning-50 transition-all group"
                 >

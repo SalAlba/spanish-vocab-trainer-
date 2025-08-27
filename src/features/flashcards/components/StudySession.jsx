@@ -227,6 +227,7 @@ export function StudySession({
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex justify-center">
           <Flashcard
+            key={currentCard.id} // Forces re-render when card changes
             card={currentCard}
             onReveal={handleReveal}
             onRating={handleRating}
