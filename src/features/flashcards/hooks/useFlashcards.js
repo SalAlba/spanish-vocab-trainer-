@@ -21,6 +21,10 @@ export function useFlashcards() {
 
     const loadFlashcardData = async () => {
         try {
+
+            console.log('/////////');
+            console.log('useFlashcards: loadFlashcardData called (useEffect)');
+            console.log('/////////');
             setLoading(true)
             setError(null)
 

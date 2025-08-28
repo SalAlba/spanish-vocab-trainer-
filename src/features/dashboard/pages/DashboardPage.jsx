@@ -17,6 +17,11 @@ export function DashboardPage() {
   const [isFirstTime, setIsFirstTime] = useState(false)
 
   useEffect(() => {
+    console.log('Dashboard loading again and again ====================================');
+    console.log(user);
+    console.log('====================================');
+    
+    
     if (user) {
       loadDashboardData()
     }

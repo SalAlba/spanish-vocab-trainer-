@@ -58,7 +58,7 @@ export function ReviewPage() {
       if (sessionId) {
         await updateStudySession(sessionId, {
           cards_studied: sessionStats.cardsStudied,
-          cards_reviewed: sessionStats.cardsStudied,
+          cards_reviewed: sessionStats.cardsStudied, // All cards in review page are reviews
           correct_answers: sessionStats.correctAnswers,
           total_study_time_ms: sessionStats.totalTime,
           average_response_time_ms: sessionStats.averageResponseTime,
@@ -90,7 +90,7 @@ export function ReviewPage() {
           <p className="text-gray-600 mb-6">{error}</p>
           <button
             onClick={handleBackToDashboard}
-            className="bg-primary-500 hover:bg-primary-600 text-white-xxxxx px-6 py-3 rounded-lg"
+            className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg"
           >
             Back to Dashboard
           </button>
@@ -196,14 +196,14 @@ export function ReviewPage() {
               {reviewCards.length > 0 ? (
                 <button
                   onClick={handleStartReview}
-                  className="w-full bg-primary-500 hover:bg-primary-600 text-white-xxxxx font-semibold py-4 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
+                  className="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-4 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
                 >
                   Start Review ({reviewCards.length} cards)
                 </button>
               ) : (
                 <button
                   onClick={() => navigate('/learn')}
-                  className="w-full bg-primary-500 hover:bg-primary-600 text-white-xxxxx font-semibold py-4 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
+                  className="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-4 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
                 >
                   Learn New Words Instead
                 </button>

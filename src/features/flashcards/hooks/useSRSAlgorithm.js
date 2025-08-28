@@ -4,6 +4,7 @@ import { SRSAlgorithm } from '../../../lib/srsAlgorithm'
 import { reviewsService } from '../../../services/reviewsService'
 import { studySessionsService } from '../../../services/studySessionsService'
 import { userStatsService } from '../../../services/userStatsService'
+import { userCardsService } from '../../../services/userCardsService'
 
 export function useSRSAlgorithm(settings, userId) {
     const [srsAlgorithm] = useState(() => new SRSAlgorithm(settings))
@@ -47,14 +48,10 @@ export function useSRSAlgorithm(settings, userId) {
                 review_session_id: sessionId
             }
 
-            // Execute both updates
+            // Execute both updates using Supabase services
             const [updatedCard, reviewRecord] = await Promise.all([
-                // Update the card
-                fetch(`/api/user-cards/${card.id}`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(cardUpdates)
-                }).then(res => res.json()),
+                // Update the card using userCardsService
+                userCardsService.updateCardAfterReview(card.id, cardUpdates),
 
                 // Create review record
                 reviewsService.createReview(reviewData)
@@ -73,7 +70,8 @@ export function useSRSAlgorithm(settings, userId) {
 
     const createStudySession = useCallback(async (sessionData) => {
         try {
-            return await studySessionsService.createStudySession(userId, sessionData)
+            // Use the new method that handles existing sessions
+            return await studySessionsService.getOrCreateTodaySession(userId)
         } catch (error) {
             console.error('Error creating study session:', error)
             throw error
@@ -82,12 +80,22 @@ export function useSRSAlgorithm(settings, userId) {
 
     const updateStudySession = useCallback(async (sessionId, updates) => {
         try {
-            return await studySessionsService.updateStudySession(sessionId, updates)
+            // Round any decimal values to integers for database compatibility
+            const cleanedUpdates = {
+                ...updates,
+                // Ensure average_response_time_ms is an integer
+                average_response_time_ms: updates.average_response_time_ms
+                    ? Math.round(updates.average_response_time_ms)
+                    : updates.average_response_time_ms
+            }
+
+            // Use cumulative update for today's session
+            return await studySessionsService.updateTodaySession(userId, cleanedUpdates)
         } catch (error) {
             console.error('Error updating study session:', error)
             throw error
         }
-    }, [])
+    }, [userId])
 
     const updateUserStats = useCallback(async (statsUpdates) => {
         try {

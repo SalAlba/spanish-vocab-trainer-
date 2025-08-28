@@ -83,7 +83,7 @@ export function LearnPage() {
       if (sessionId) {
         await updateStudySession(sessionId, {
           cards_studied: sessionStats.cardsStudied,
-          new_cards_learned: sessionStats.cardsStudied,
+          new_cards_learned: sessionStats.cardsStudied, // All cards in learn page are new
           correct_answers: sessionStats.correctAnswers,
           total_study_time_ms: sessionStats.totalTime,
           average_response_time_ms: sessionStats.averageResponseTime,
@@ -115,7 +115,7 @@ export function LearnPage() {
           <p className="text-gray-600 mb-6">{error}</p>
           <button
             onClick={handleBackToDashboard}
-            className="bg-primary-500 hover:bg-primary-600 text-white-xxxxx px-6 py-3 rounded-lg"
+            className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg"
           >
             Back to Dashboard
           </button>
@@ -156,7 +156,7 @@ export function LearnPage() {
               <button
                 onClick={handleAddVocabulary}
                 disabled={selectedVocabulary.length === 0}
-                className="bg-primary-500 hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed text-white-xxxxx px-6 py-2 rounded-lg font-medium"
+                className="bg-primary-500 hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-2 rounded-lg font-medium"
               >
                 Add {selectedVocabulary.length} Words
               </button>
@@ -201,7 +201,7 @@ export function LearnPage() {
                       )}
                       {isSelected && (
                         <div className="w-5 h-5 bg-primary-500 rounded-full flex items-center justify-center">
-                          <svg className="w-3 h-3 text-white-xxxxx" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                         </div>
@@ -295,14 +295,14 @@ export function LearnPage() {
               {newCards.length > 0 ? (
                 <button
                   onClick={handleStartLearning}
-                  className="w-full bg-primary-500 hover:bg-primary-600 text-white-xxxxx font-semibold py-4 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
+                  className="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-4 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
                 >
                   Start Learning ({newCards.length} cards)
                 </button>
               ) : (
                 <button
                   onClick={() => setShowVocabularySelection(true)}
-                  className="w-full bg-primary-500 hover:bg-primary-600 text-white-xxxxx font-semibold py-4 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                  className="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-4 px-8 rounded-lg transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
                 >
                   <Plus size={20} />
                   Add New Vocabulary

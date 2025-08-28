@@ -10,18 +10,27 @@ export function StudySession({
   onSessionEnd,
   sessionType = 'review' // 'learn' or 'review'
 }) {
+  const [sessionCards, setSessionCards] = useState([])
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
   const [showAnswer, setShowAnswer] = useState(false)
   const [sessionStats, setSessionStats] = useState({
     cardsStudied: 0,
     correctAnswers: 0,
     startTime: Date.now(),
-    totalResponseTime: 0
+    totalResponseTime: 0,
+    uniqueCardsStudied: new Set()
   })
   const [isCompleted, setIsCompleted] = useState(false)
 
-  const currentCard = cards[currentCardIndex]
-  const progress = cards.length > 0 ? ((currentCardIndex + 1) / cards.length) * 100 : 0
+  // Initialize session cards
+  useEffect(() => {
+    if (cards.length > 0) {
+      setSessionCards([...cards])
+    }
+  }, [cards])
+
+  const currentCard = sessionCards[currentCardIndex]
+  const progress = sessionCards.length > 0 ? ((currentCardIndex + 1) / sessionCards.length) * 100 : 0
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -66,37 +75,81 @@ export function StudySession({
 
   const handleRating = useCallback((quality, responseTime = 0) => {
     const wasCorrect = quality >= 2 // Good or Easy
+    const cardId = currentCard.id
     
     // Update session stats
     setSessionStats(prev => ({
       ...prev,
       cardsStudied: prev.cardsStudied + 1,
       correctAnswers: prev.correctAnswers + (wasCorrect ? 1 : 0),
-      totalResponseTime: prev.totalResponseTime + responseTime
+      totalResponseTime: prev.totalResponseTime + responseTime,
+      uniqueCardsStudied: new Set([...prev.uniqueCardsStudied, cardId])
     }))
 
-    // Report card review
+    // Report card review to parent
     onCardReview(currentCard, quality, responseTime)
 
+    // Handle card progression
+    if (quality === 0) { // Again - forgot it, requeue the card
+      handleAgainCard()
+    } else { // Hard, Good, Easy - move to next card normally
+      handleNextCard()
+    }
+  }, [currentCard, onCardReview])
+
+  const handleAgainCard = useCallback(() => {
+    // For "Again" cards, requeue them to appear later in the same session
+    const updatedCards = [...sessionCards]
+    const currentCardData = updatedCards[currentCardIndex]
+    
+    // Calculate where to reinsert the card (after 2-4 cards, but not at the end)
+    const remainingCards = updatedCards.length - currentCardIndex - 1
+    const reinsertOffset = Math.min(
+      Math.max(2, Math.floor(remainingCards * 0.4)), // 40% through remaining, minimum 2 cards ahead
+      remainingCards
+    )
+    const reinsertPosition = currentCardIndex + 1 + reinsertOffset
+    
+    // Only requeue if there are more cards after current position
+    if (reinsertPosition < updatedCards.length) {
+      // Remove current card and reinsert it later
+      updatedCards.splice(currentCardIndex, 1)
+      updatedCards.splice(reinsertPosition - 1, 0, currentCardData)
+    }
+    // If we're near the end, just move to next card normally
+    
+    setSessionCards(updatedCards)
+    setShowAnswer(false)
+    
     // Move to next card or complete session
-    if (currentCardIndex + 1 >= cards.length) {
+    if (currentCardIndex >= updatedCards.length) {
+      completeSession()
+    }
+    // currentCardIndex stays the same, so we see the next card
+  }, [sessionCards, currentCardIndex])
+
+  const handleNextCard = useCallback(() => {
+    // For passed cards (Hard, Good, Easy), just move to next card
+    setShowAnswer(false)
+    
+    // Move to next card or complete session
+    if (currentCardIndex + 1 >= sessionCards.length) {
       completeSession()
     } else {
       setCurrentCardIndex(prev => prev + 1)
-      setShowAnswer(false)
     }
-  }, [currentCard, currentCardIndex, cards.length, onCardReview])
+  }, [currentCardIndex, sessionCards.length])
 
   const completeSession = () => {
     setIsCompleted(true)
     const endTime = Date.now()
     const finalStats = {
       ...sessionStats,
-      cardsStudied: sessionStats.cardsStudied + 1,
       endTime,
       totalTime: endTime - sessionStats.startTime,
-      averageResponseTime: sessionStats.totalResponseTime / (sessionStats.cardsStudied + 1),
-      accuracy: sessionStats.correctAnswers / (sessionStats.cardsStudied + 1)
+      averageResponseTime: sessionStats.totalResponseTime / sessionStats.cardsStudied,
+      accuracy: sessionStats.correctAnswers / sessionStats.cardsStudied,
+      uniqueCardsCount: sessionStats.uniqueCardsStudied.size
     }
     onSessionComplete?.(finalStats)
   }
@@ -105,7 +158,7 @@ export function StudySession({
     onSessionEnd?.()
   }
 
-  if (cards.length === 0) {
+  if (!currentCard || sessionCards.length === 0) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -120,7 +173,7 @@ export function StudySession({
           </p>
           <button
             onClick={handleEndSession}
-            className="bg-primary-500 hover:bg-primary-600 text-white-xxxxx px-6 py-3 rounded-lg font-medium"
+            className="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-medium"
           >
             Back to Dashboard
           </button>
@@ -147,6 +200,10 @@ export function StudySession({
             <div className="space-y-3 mb-6">
               <div className="flex justify-between items-center">
                 <span className="text-gray-600">Cards studied:</span>
+                <span className="font-semibold">{sessionStats.uniqueCardsStudied.size}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Total attempts:</span>
                 <span className="font-semibold">{sessionStats.cardsStudied}</span>
               </div>
               <div className="flex justify-between items-center">
@@ -168,7 +225,7 @@ export function StudySession({
             <div className="space-y-3">
               <button
                 onClick={handleEndSession}
-                className="w-full bg-primary-500 hover:bg-primary-600 text-white-xxxxx py-3 px-6 rounded-lg font-medium transition-colors"
+                className="w-full bg-primary-500 hover:bg-primary-600 text-white py-3 px-6 rounded-lg font-medium transition-colors"
               >
                 Back to Dashboard
               </button>
@@ -200,7 +257,7 @@ export function StudySession({
                 {sessionType === 'learn' ? 'Learning New Words' : 'Review Session'}
               </h1>
               <span className="text-sm text-gray-500">
-                {currentCardIndex + 1} of {cards.length}
+                {currentCardIndex + 1} of {sessionCards.length}
               </span>
             </div>
             
@@ -225,6 +282,15 @@ export function StudySession({
 
       {/* Main content */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* SRS Info for "Again" cards */}
+        {sessionType === 'learn' && (
+          <div className="mb-6 text-center">
+            <div className="inline-flex items-center space-x-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm">
+              <span>💡 Tip: Cards you "forgot" will reappear later in this session</span>
+            </div>
+          </div>
+        )}
+
         <div className="flex justify-center">
           <Flashcard
             key={currentCard.id} // Forces re-render when card changes
@@ -238,12 +304,18 @@ export function StudySession({
         {/* Session stats sidebar */}
         <div className="mt-8 max-w-2xl mx-auto">
           <div className="bg-white rounded-lg shadow-md p-4">
-            <div className="grid grid-cols-3 gap-4 text-center">
+            <div className="grid grid-cols-4 gap-4 text-center">
+              <div>
+                <div className="text-2xl font-bold text-blue-600">
+                  {sessionStats.uniqueCardsStudied.size}
+                </div>
+                <div className="text-sm text-gray-600">Unique Cards</div>
+              </div>
               <div>
                 <div className="text-2xl font-bold text-primary-600">
                   {sessionStats.cardsStudied}
                 </div>
-                <div className="text-sm text-gray-600">Studied</div>
+                <div className="text-sm text-gray-600">Total Attempts</div>
               </div>
               <div>
                 <div className="text-2xl font-bold text-success-600">
